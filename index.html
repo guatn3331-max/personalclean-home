@@ -657,6 +657,7 @@
       border: 1px solid var(--border);
     }
     .result-box.show { display: block; }
+    .result-box [hidden] { display: none !important; }
     .result-box strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
     .result-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
     .result-text {
@@ -1706,6 +1707,20 @@
     let closedDates = [];
     let inquirySending = false;
 
+    /* 정상 접수(outcome.mode === 'sent') 때는 문자 복사용 내용·버튼을 숨깁니다.
+       (샌드박스 fallback · 마감/오류 rejected 일 때만 다시 보여 줍니다.) */
+    function setCopyAreaVisible(on) {
+      const show = !!on;
+      if (resultText) {
+        resultText.hidden = !show;
+        resultText.style.display = show ? '' : 'none';
+      }
+      if (copyBtn) {
+        copyBtn.hidden = !show;
+        copyBtn.style.display = show ? '' : 'none';
+      }
+    }
+
     function syncDateClosedHint() {
       if (!dateWarn) return;
       const picked = dateInput ? dateInput.value : '';
@@ -1846,6 +1861,7 @@
         resultText.textContent = buildSummary(entry);
         if (resultTitle) resultTitle.textContent = '예약이 마감된 날짜입니다';
         if (resultHint) resultHint.textContent = H.CLOSED_MESSAGE;
+        setCopyAreaVisible(true);
         copyStatus.textContent = '';
         copyStatus.classList.remove('err');
         resultBox.classList.add('show');
@@ -1883,6 +1899,8 @@
 
       if (resultTitle) resultTitle.textContent = outcome.title;
       if (resultHint) resultHint.textContent = outcome.hint;
+      /* 정상 접수면 '접수되었습니다!' + 안내 + [전화 상담]만 깔끔하게 보여 줍니다. */
+      setCopyAreaVisible(outcome.mode !== 'sent');
       if (outcome.mode === 'fallback') {
         copyStatus.textContent = '자동 접수가 안 되는 환경이라 문자 복사로 안내합니다.';
         copyStatus.classList.remove('err');
