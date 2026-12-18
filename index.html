@@ -702,6 +702,9 @@
       cursor: not-allowed;
     }
     .cal-day.is-closed .cal-num { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+    .cal-day.is-partial { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.45); color: #b45309; }
+    .cal-day.is-partial:hover:not(:disabled) { background: rgba(245, 158, 11, 0.18); border-color: #d97706; color: #92400e; }
+    .cal-day.is-partial.is-selected { background: var(--accent); border-color: var(--accent); color: #ffffff !important; }
     .cal-day.is-past:disabled { color: var(--muted); opacity: 0.42; cursor: default; }
     .cal-day.is-past .cal-num { text-decoration: line-through; }
     .cal-num { font-variant-numeric: tabular-nums; }
@@ -709,6 +712,10 @@
       display: inline-block; padding: 0 4px; border-radius: 4px;
       background: #fee2e2; color: #b91c1c;
       font-size: 9px; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em;
+    }
+    .cal-badge-partial {
+      background: #fef3c7; color: #b45309;
+      font-size: 8px; line-height: 1.5;
     }
     .cal-legend {
       display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
@@ -718,6 +725,7 @@
     .cal-legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .cal-legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
     .cal-legend-dot.open { background: var(--accent); }
+    .cal-legend-dot.partial { background: #f59e0b; }
     .cal-legend-dot.closed { background: #dc2626; }
     .cal-legend-dot.past { background: var(--muted); opacity: 0.45; }
     .cal-foot { display: flex; gap: 8px; margin-top: 10px; }
@@ -749,6 +757,8 @@
       .cal-weekdays span.sun, .cal-day.sun:not(:disabled) { color: #f87171; }
       .cal-day.is-closed:disabled { background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.3); color: #fca5a5; }
       .cal-badge { background: rgba(248, 113, 113, 0.22); color: #fecaca; }
+      .cal-badge-partial { background: rgba(245, 158, 11, 0.24); color: #fde68a; }
+      .cal-day.is-partial { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
       .cal-foot-btn.primary:hover { background: #0284c7; border-color: #0284c7; }
     }
     .form-box {
@@ -1256,6 +1266,7 @@
                   <div class="cal-grid" id="calGrid" role="grid" aria-labelledby="calTitle"></div>
                   <div class="cal-legend">
                     <span class="cal-legend-item"><i class="cal-legend-dot open"></i>선택 가능</span>
+                    <span class="cal-legend-item"><i class="cal-legend-dot partial"></i>일부 시간 마감</span>
                     <span class="cal-legend-item"><i class="cal-legend-dot closed"></i>마감 선택 불가</span>
                     <span class="cal-legend-item"><i class="cal-legend-dot past"></i>지난 날짜</span>
                   </div>
@@ -1392,6 +1403,7 @@
       var CLOSED_DATES_URL = API_BASE + '/api/closed-dates';
       var INQUIRY_URL = API_BASE + '/api/homepage-inquiry';
       var CLOSED_MESSAGE = '선택하신 날짜는 예약이 마감되었습니다. 다른 날짜를 골라 주세요.';
+      var CLOSED_TIME_MESSAGE = '선택하신 시간대는 예약이 마감되었습니다. 다른 시간대를 골라 주세요.';
       var SUCCESS_MESSAGE = '접수되었습니다! 확인 후 010-2263-3973으로 연락드리겠습니다.';
       var FALLBACK_HINT = '아래 내용을 길게 눌러 복사한 뒤 문자(010-2263-3973)로 보내 주세요.';
 
@@ -1415,6 +1427,57 @@
       function hasClosedDate(list, date) {
         var s = String(date || '').trim();
         return !!s && Array.isArray(list) && list.indexOf(s) >= 0;
+      }
+      /* 날짜별 부분 마감 목록 정리 — ['오전', '14:00~16:00'] */
+      function normalizeSlotList(input) {
+        var arr = Array.isArray(input) ? input : [];
+        var out = [];
+        arr.forEach(function (v) {
+          var s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+          if (!s || s.length > 60 || out.indexOf(s) >= 0) return;
+          out.push(s);
+        });
+        return out;
+      }
+      /* /api/closed-dates 응답을 정리합니다.
+         · { closed_dates:[...], slots:{날짜:[...]} }
+         · 예전 배열 응답 ["2026-12-25", ...] 도 그대로 받아 줍니다. */
+      function normalizeSchedule(input) {
+        var datesInput = Array.isArray(input) ? input
+          : (input && typeof input === 'object'
+            ? (input.closed_dates !== undefined ? input.closed_dates : input.dates)
+            : []);
+        var dates = normalizeDateList(datesInput);
+        var rawSlots = (!Array.isArray(input) && input && typeof input === 'object')
+          ? (input.slots !== undefined ? input.slots : input.closed_slots)
+          : null;
+        var slots = {};
+        if (rawSlots && typeof rawSlots === 'object' && !Array.isArray(rawSlots)) {
+          Object.keys(rawSlots).forEach(function (k) {
+            var d = String(k || '').trim();
+            if (!isValidYmd(d) || dates.indexOf(d) >= 0) return;
+            var arr = normalizeSlotList(rawSlots[k]);
+            if (arr.length) slots[d] = arr;
+          });
+        }
+        return { closed_dates: dates, slots: slots };
+      }
+      function slotsForDate(schedule, date) {
+        var s = String(date || '').trim();
+        if (!s || !schedule || typeof schedule !== 'object') return [];
+        var slots = schedule.slots || {};
+        return Array.isArray(slots[s]) ? slots[s].slice() : [];
+      }
+      function hasClosedSlot(schedule, date, slot) {
+        var want = String(slot || '').trim();
+        return !!want && slotsForDate(schedule, date).indexOf(want) >= 0;
+      }
+      /* 직접 입력한 특정 시간(오전/오후 외) 마감 안내 문구 */
+      function slotNoticeText(slots) {
+        var arr = Array.isArray(slots) ? slots : [];
+        var custom = arr.filter(function (x) { return x !== '오전' && x !== '오후'; });
+        if (!custom.length) return '';
+        return '※ 선택한 날짜는 ' + custom.join(', ') + ' 시간대가 마감되었습니다. 다른 시간대로 문의해 주세요.';
       }
       function buildInquiryPayload(entry) {
         var lines = [];
@@ -1444,6 +1507,9 @@
           if (data.error === 'closed_date') {
             return { mode: 'rejected', title: '예약이 마감된 날짜입니다', hint: (data.message || CLOSED_MESSAGE) };
           }
+          if (data.error === 'closed_time') {
+            return { mode: 'rejected', title: '선택하신 시간대는 마감되었습니다', hint: (data.message || CLOSED_TIME_MESSAGE) };
+          }
           return { mode: 'rejected', title: '접수하지 못했습니다', hint: (data.message || '입력한 내용을 확인해 주세요.') };
         }
         return { mode: 'fallback', title: '문의 내용이 정리되었습니다', hint: FALLBACK_HINT };
@@ -1453,11 +1519,17 @@
         CLOSED_DATES_URL: CLOSED_DATES_URL,
         INQUIRY_URL: INQUIRY_URL,
         CLOSED_MESSAGE: CLOSED_MESSAGE,
+        CLOSED_TIME_MESSAGE: CLOSED_TIME_MESSAGE,
         SUCCESS_MESSAGE: SUCCESS_MESSAGE,
         FALLBACK_HINT: FALLBACK_HINT,
         isValidYmd: isValidYmd,
         normalizeDateList: normalizeDateList,
+        normalizeSlotList: normalizeSlotList,
+        normalizeSchedule: normalizeSchedule,
         hasClosedDate: hasClosedDate,
+        slotsForDate: slotsForDate,
+        hasClosedSlot: hasClosedSlot,
+        slotNoticeText: slotNoticeText,
         buildInquiryPayload: buildInquiryPayload,
         interpretResponse: interpretResponse
       };
@@ -1893,6 +1965,7 @@
     const calClose = document.getElementById('calClose');
     const H = window.PCHome;
     let closedDates = [];
+    let closedSlots = {};
     let inquirySending = false;
     let calendarOpen = false;
     let calViewYear = new Date().getFullYear();
@@ -1900,7 +1973,8 @@
     let calButtons = [];
 
     /* 정상 접수(outcome.mode === 'sent') 때는 문자 복사용 내용·버튼을 숨깁니다.
-       (샌드박스 fallback · 마감/오류 rejected 일 때만 다시 보여 줍니다.) */
+       (샌드박스 fallback · 마감/오류 rejected 일 때만 다시 보여 줍니다.)
+       최근 문의 내역(#recentWrap)은 어느 경우에도 화면에 보이지 않습니다(renderSaved 참고). */
     function setCopyAreaVisible(on) {
       const show = !!on;
       if (resultText) {
@@ -1911,6 +1985,10 @@
         copyBtn.hidden = !show;
         copyBtn.style.display = show ? '' : 'none';
       }
+      if (recentWrap) {
+        recentWrap.hidden = true;
+        recentWrap.style.display = 'none';
+      }
     }
 
     function syncDateClosedHint() {
@@ -1919,15 +1997,25 @@
       if (picked && H.hasClosedDate(closedDates, picked)) {
         dateWarn.textContent = H.CLOSED_MESSAGE;
         dateWarn.style.display = 'block';
+        return;
+      }
+      const slots = picked && closedSlots[picked] ? closedSlots[picked] : [];
+      const notice = H.slotNoticeText(slots);
+      if (notice) {
+        dateWarn.textContent = notice;
+        dateWarn.style.display = 'block';
       } else {
         dateWarn.textContent = '';
         dateWarn.style.display = 'none';
       }
     }
     function setClosedDates(list) {
-      closedDates = H.normalizeDateList(list);
+      const sched = H.normalizeSchedule(list);
+      closedDates = sched.closed_dates;
+      closedSlots = sched.slots;
       syncDateClosedHint();
-      renderCalendar(); /* 마감 날짜가 비동기로 도착하면 달력을 바로 다시 그립니다 */
+      syncTimeSlotOptions();
+      renderCalendar(); /* 마감 일정이 비동기로 도착하면 달력을 바로 다시 그립니다 */
     }
     function loadClosedDates() {
       try {
@@ -1936,8 +2024,8 @@
         const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 5000) : null;
         const opt = ctrl ? { signal: ctrl.signal } : undefined;
         fetch(H.CLOSED_DATES_URL, opt)
-          .then(res => (res && res.ok) ? res.json() : [])
-          .then(list => { setClosedDates(Array.isArray(list) ? list : []); })
+          .then(res => (res && res.ok) ? res.json() : null)
+          .then(data => { setClosedDates(data == null ? [] : data); })
           .catch(() => {})
           .then(() => { if (timer) clearTimeout(timer); });
       } catch (e) { /* 외부 요청이 막힌 환경 — 조용히 무시 */ }
@@ -2009,6 +2097,8 @@
         const dow = (startDow + d - 1) % 7;
         const isPast = ymd < today;
         const isClosed = H.hasClosedDate(closedDates, ymd);
+        const partSlots = (!isClosed && closedSlots[ymd]) ? closedSlots[ymd] : [];
+        const isPartial = partSlots.length > 0;
         const isToday = ymd === today;
         const isSelected = ymd === selected;
         const disabled = isPast || isClosed;
@@ -2020,11 +2110,12 @@
           + (isToday ? ' is-today' : '')
           + (isSelected ? ' is-selected' : '')
           + (isClosed ? ' is-closed' : '')
+          + (isPartial ? ' is-partial' : '')
           + (isPast ? ' is-past' : '');
         btn.dataset.date = ymd;
         btn.setAttribute('aria-label', formatDateFriendly(ymd)
           + (isToday ? ' · 오늘' : '')
-          + (isClosed ? ' · 예약 마감' : (isPast ? ' · 지난 날짜' : '')));
+          + (isClosed ? ' · 예약 마감' : (isPartial ? ' · 일부 마감(' + partSlots.join(', ') + ')' : (isPast ? ' · 지난 날짜' : ''))));
         if (isSelected) btn.setAttribute('aria-pressed', 'true');
         if (disabled) {
           btn.disabled = true;
@@ -2040,6 +2131,15 @@
           const badge = document.createElement('span');
           badge.className = 'cal-badge';
           badge.textContent = '마감';
+          btn.appendChild(badge);
+        } else if (isPartial) {
+          const marks = [];
+          if (partSlots.indexOf('오전') >= 0) marks.push('오전X');
+          if (partSlots.indexOf('오후') >= 0) marks.push('오후X');
+          if (partSlots.some(s => s !== '오전' && s !== '오후')) marks.push('일부');
+          const badge = document.createElement('span');
+          badge.className = 'cal-badge cal-badge-partial';
+          badge.textContent = marks.join(' ') || '일부';
           btn.appendChild(badge);
         }
 
@@ -2059,8 +2159,32 @@
       if (H.hasClosedDate(closedDates, ymd)) { syncDateClosedHint(); return; }
       dateInput.value = ymd;
       syncDateClosedHint();
+      syncTimeSlotOptions();
       updateDateTrigger();
       closeCalendar(true);
+    }
+    /* 선택한 날짜에 오전/오후 부분 마감이 걸려 있으면 #timeSlot 의 해당 옵션을
+       disabled + '(마감)' 으로 바꿉니다. 이미 선택돼 있었으면 초기화합니다. */
+    const TIME_SLOT_BLOCK_KEY = { '오전 9~12시': '오전', '오후 1~5시': '오후' };
+    const timeSlotBaseLabel = {};
+    if (timeSlotSelect && timeSlotSelect.options) {
+      Array.prototype.forEach.call(timeSlotSelect.options, function (opt) {
+        timeSlotBaseLabel[opt.value] = opt.textContent;
+      });
+    }
+    function syncTimeSlotOptions() {
+      if (!timeSlotSelect || !timeSlotSelect.options) return;
+      const picked = dateInput ? String(dateInput.value || '') : '';
+      const slots = (picked && closedSlots[picked]) ? closedSlots[picked] : [];
+      Array.prototype.forEach.call(timeSlotSelect.options, function (opt) {
+        const key = TIME_SLOT_BLOCK_KEY[opt.value] || '';
+        const blocked = !!key && slots.indexOf(key) >= 0;
+        if (timeSlotBaseLabel[opt.value] === undefined) timeSlotBaseLabel[opt.value] = opt.textContent;
+        const base = timeSlotBaseLabel[opt.value];
+        opt.disabled = blocked;
+        opt.textContent = blocked ? base + ' (마감)' : base;
+        if (blocked && timeSlotSelect.value === opt.value) timeSlotSelect.value = '';
+      });
     }
     function shiftCalendarMonth(delta) {
       let y = calViewYear;
@@ -2134,6 +2258,7 @@
     }
     function onDateInputChange() {
       syncDateClosedHint();
+      syncTimeSlotOptions();
       updateDateTrigger();
       if (calendarOpen) renderCalendar();
     }
@@ -2148,6 +2273,7 @@
       calClear.addEventListener('click', () => {
         if (dateInput) dateInput.value = '';
         syncDateClosedHint();
+        syncTimeSlotOptions();
         updateDateTrigger();
         renderCalendar();
         if (dateTrigger && typeof dateTrigger.focus === 'function') dateTrigger.focus();
@@ -2197,17 +2323,14 @@
       return lines.join('\n');
     }
 
+    /* 최근 문의 내역(#recentWrap)은 저장만 하고 화면에는 표시하지 않습니다.
+       (대표 요청 — 테스트 후에도 방문객 화면에 '최근 문의 내역'이 남지 않게) */
     function renderSaved() {
-      const saved = localStorage.getItem('pc_test_inquiries');
-      if (!saved) return;
-      try {
-        const list = JSON.parse(saved);
-        if (!list.length) return;
-        recentWrap.style.display = 'block';
-        recentItems.innerHTML = list.slice(0, 3).map(item =>
-          `<div class="recent-item">[${escapeHtml(item.service)}${item.detail ? ' · ' + escapeHtml(item.detail) : ''}] ${escapeHtml(item.region)} · ${escapeHtml(formatDateKr(item.date))}${item.timeSlot ? ' · ' + escapeHtml(item.timeSlot) : ''} (${escapeHtml(item.phone)})<br><small>주차: ${escapeHtml(item.parking || '-')} / 엘베: ${escapeHtml(item.elevator || '-')}${item.photoCount ? ' / 사진 ' + item.photoCount + '장' : ''}${item.memo ? ' / ' + escapeHtml(item.memo) : ''}</small></div>`
-        ).join('');
-      } catch (e) {}
+      if (recentWrap) {
+        recentWrap.hidden = true;
+        recentWrap.style.display = 'none';
+      }
+      if (recentItems) recentItems.innerHTML = '';
     }
     renderSaved();
 
@@ -2323,6 +2446,7 @@
         photoCount = 0;
         syncSubFields();
         syncDateClosedHint();
+        syncTimeSlotOptions();
         updateDateTrigger();
         renderCalendar();
       }
