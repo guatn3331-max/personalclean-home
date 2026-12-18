@@ -549,87 +549,26 @@
     .modal-blog-link:hover { border-color: var(--accent); color: var(--accent); }
     .modal-blog-link[hidden] { display: none; }
 
-    /* Blog Preview */
-    .blog-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 640px) {
-      .blog-grid { grid-template-columns: 1fr; }
-    }
-    .blog-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      color: inherit;
-      text-decoration: none;
-    }
-    .blog-card:hover { border-color: var(--ink); }
-    .blog-img-wrap {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #0f172a;
-    }
-    .blog-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .blog-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #ffffff;
-      background: rgba(11, 25, 44, 0.8);
-      backdrop-filter: blur(6px);
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-    .blog-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .blog-date {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .blog-body h3 {
-      font-size: 15.5px;
-      font-weight: 800;
-      line-height: 1.4;
-      margin-bottom: 6px;
-    }
-    .blog-body p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .blog-more {
-      display: inline-block;
-      margin-top: auto;
-      padding-top: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .blog-all {
+    /* Portfolio Blog Link */
+    .blog-link {
       display: flex;
       justify-content: center;
       margin-top: 20px;
     }
+    .blog-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .blog-link a:hover { border-color: var(--ink); }
 
     /* FAQ */
     .faq-list { border-top: 1px solid var(--border); }
@@ -994,70 +933,8 @@
           </div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="blog">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">03 / Blog</div>
-          <h2 class="sec-title">시공 기록 · 네이버 블로그</h2>
-        </div>
-        <span class="sec-desc">현장 사진과 작업 과정을 네이버 블로그에 정리합니다</span>
-      </div>
-      <div class="blog-grid">
-        <a class="blog-card" href="https://m.blog.naver.com/personalcare_/224516275579" target="_blank" rel="noopener">
-          <div class="blog-img-wrap">
-            <img src="images/munsan.jpg" alt="파주 고등학교 강당·교실·복도 전체 청소" />
-            <span class="blog-badge">학교 · 대청소</span>
-          </div>
-          <div class="blog-body">
-            <span class="blog-date">2026.12.18</span>
-            <h3>파주 고등학교 강당부터 복도까지, 학교 전체 청소 깔끔하게 마무리!</h3>
-            <p>강당 카펫 청소와 무대 테이프 자국 제거, 특별실·교실 마루광택기 세척, 복도 점자블록 손걸레 마무리까지 진행했습니다.</p>
-            <span class="blog-more">블로그에서 전체 과정 보기 →</span>
-          </div>
-        </a>
-        <a class="blog-card" href="https://m.blog.naver.com/personalcare_/224516260033" target="_blank" rel="noopener">
-          <div class="blog-img-wrap">
-            <img src="images/blog_boiler_central.jpg" alt="중앙난방 보일러배관 세척 분배기" />
-            <span class="blog-badge">보일러 배관 · 중앙난방</span>
-          </div>
-          <div class="blog-body">
-            <span class="blog-date">2026.12.17</span>
-            <h3>중앙난방 보일러배관 세척</h3>
-            <p>분배기 라인별 밸브를 하나씩 잠가가며 녹물과 슬러지를 배출하고, 에어 빼기와 누수 점검, 열화상 확인까지 진행했습니다.</p>
-            <span class="blog-more">블로그에서 전체 과정 보기 →</span>
-          </div>
-        </a>
-        <a class="blog-card" href="https://m.blog.naver.com/personalcare_/224516285538" target="_blank" rel="noopener">
-          <div class="blog-img-wrap">
-            <img src="images/kennel.jpg" alt="탐지견훈련센터 견사·배수로 고압세척" />
-            <span class="blog-badge">관공서 · 특수청소</span>
-          </div>
-          <div class="blog-body">
-            <span class="blog-date">2026.12.16</span>
-            <h3>탐지견훈련센터 고압세척, A동·B동 바닥부터 견사·배수로까지 깔끔하게</h3>
-            <p>A동·B동 바닥 전체와 견사, 배수로까지 친환경 세제를 도포한 뒤 고압세척으로 털과 찌든 때를 정리했습니다.</p>
-            <span class="blog-more">블로그에서 전체 과정 보기 →</span>
-          </div>
-        </a>
-        <a class="blog-card" href="https://m.blog.naver.com/personalcare_/224516257178" target="_blank" rel="noopener">
-          <div class="blog-img-wrap">
-            <img src="images/blog_boiler_indiv.jpg" alt="경동나비엔 개별난방 보일러 배관 세척" style="object-position: center 35%;" />
-            <span class="blog-badge">보일러 배관 · 개별난방</span>
-          </div>
-          <div class="blog-body">
-            <span class="blog-date">2026.12.15</span>
-            <h3>경동나비엔 개별난방 보일러 배관 세척</h3>
-            <p>보일러 하단 배관과 분배기에 장비를 연결해 라인별 녹물·슬러지를 세척하고, 에어 빼기와 난방 순환 확인까지 마쳤습니다.</p>
-            <span class="blog-more">블로그에서 전체 과정 보기 →</span>
-          </div>
-        </a>
-      </div>
-      <div class="blog-all">
-        <a class="btn btn-line" href="https://blog.naver.com/personalcare_" target="_blank" rel="noopener">네이버 블로그 전체 글 보기 (blog.naver.com/personalcare_)</a>
+      <div class="blog-link">
+        <a href="https://blog.naver.com/personalcare_" target="_blank" rel="noopener">네이버 블로그에서 시공 기록 더 보기 →</a>
       </div>
     </div>
   </section>
@@ -1066,7 +943,7 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">04 / Self Check</div>
+          <div class="sec-kicker">03 / Self Check</div>
           <h2 class="sec-title">이런 증상이 보이면 바로 문의하세요</h2>
         </div>
         <span class="sec-desc">누르시면 아래 견적 폼으로 바로 이어집니다</span>
@@ -1110,7 +987,7 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">05 / FAQ</div>
+          <div class="sec-kicker">04 / FAQ</div>
           <h2 class="sec-title">자주 묻는 질문</h2>
         </div>
       </div>
@@ -1139,7 +1016,7 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">06 / Contact & Booking</div>
+          <div class="sec-kicker">05 / Contact & Booking</div>
           <h2 class="sec-title">간편 견적 문의 · 예약 신청</h2>
         </div>
       </div>
