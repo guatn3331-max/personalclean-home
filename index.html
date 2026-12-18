@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>퍼스널클린 | 직영 배관·에어컨·특수 클리닝</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f7f8fa;
+      --ink: #0f172a;
+      --navy: #0b192c;
+      --accent: #0284c7;
+      --accent-soft: #eff6ff;
+      --muted: #64748b;
+      --border: #e5e7eb;
+      --success: #059669;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b111d;
+        --surface: #121a2a;
+        --surface-alt: #162033;
+        --ink: #f8fafc;
+        --navy: #0ea5e9;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --muted: #94a3b8;
+        --border: #233047;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #0b192c;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Split Editorial Hero */
+    .hero {
+      padding: 34px 0 38px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(27px, 4.5vw, 40px);
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 470px;
+      margin-bottom: 22px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-dark { background: #0b192c; color: #ffffff; }
+    .btn-kakao { background: #fee500; color: #191919; }
+    .btn-line {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .hero-visual {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      background: #0b192c;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+    .hero-dots {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+    }
+    .hero-dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+    }
+    .hero-dot-btn.active {
+      width: 20px;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+    .hero-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(11, 25, 44, 0.82);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 12px;
+    }
+    .hero-caption strong { display: block; font-size: 13px; margin-bottom: 1px; }
+    .hero-caption span { color: #cbd5e1; }
+
+    /* Trust Bar */
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    @media (max-width: 640px) {
+      .trust-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .trust-cell {
+      padding: 18px 16px;
+      border-right: 1px solid var(--border);
+    }
+    .trust-cell:last-child { border-right: none; }
+    @media (max-width: 640px) {
+      .trust-cell { border-bottom: 1px solid var(--border); }
+    }
+    .trust-cell strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .trust-cell span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 44px 0; }
+    section.alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .sec-desc { font-size: 13.5px; color: var(--muted); }
+
+    /* Services Numbered Grid */
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .srv-grid { grid-template-columns: 1fr; }
+    }
+    .srv-item {
+      padding: 22px 20px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .srv-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .srv-item h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; }
+    .srv-item p { font-size: 13.5px; color: var(--muted); }
+
+    /* Symptom Check */
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .symptom-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+    }
+    .symptom-card:hover { border-color: var(--ink); }
+    .symptom-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .symptom-card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 10px; }
+    .symptom-card ul {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .symptom-link { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+
+    /* Portfolio */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0b192c;
+      color: #ffffff;
+      border-color: #0b192c;
+    }
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .case-grid { grid-template-columns: 1fr; }
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .case-card.hidden { display: none; }
+    .case-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .case-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .case-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(11, 25, 44, 0.8);
+      backdrop-filter: blur(6px);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .case-body { padding: 16px; }
+    .case-body h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; }
+    .case-body p { font-size: 13px; color: var(--muted); }
+    .case-more {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .case-card { cursor: pointer; }
+
+    /* Portfolio Gallery Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(11, 17, 29, 0.78);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .modal-main-img, .modal-main-video {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #0f172a;
+      display: block;
+    }
+    .modal-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .modal-thumbs img, .modal-video-btn {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0.65;
+      border: 2px solid transparent;
+    }
+    .modal-video-btn {
+      background: #0b192c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .modal-thumbs .active {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .compare-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--surface-alt);
+    }
+    .compare-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .compare-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .compare-side {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #0f172a;
+    }
+    .compare-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .compare-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 5px;
+      color: #ffffff;
+    }
+    .badge-before { background: rgba(15, 23, 42, 0.85); }
+    .badge-after { background: #0284c7; }
+    .modal-desc {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .modal-blog-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .modal-blog-link:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-blog-link[hidden] { display: none; }
+
+    /* Blog Preview */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .blog-grid { grid-template-columns: 1fr; }
+    }
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+    }
+    .blog-card:hover { border-color: var(--ink); }
+    .blog-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .blog-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .blog-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(11, 25, 44, 0.8);
+      backdrop-filter: blur(6px);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .blog-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .blog-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .blog-body h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .blog-body p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .blog-more {
+      display: inline-block;
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .blog-all {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    /* FAQ */
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 16px 4px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 4px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-plus { font-weight: 400; font-size: 18px; color: var(--muted); }
+
+    /* Quote Form */
+    .date-warn {
+      color: #dc2626;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .submit-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 9px;
+      border: none;
+      background: #0b192c;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .result-box.show { display: block; }
+    .result-box strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .result-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .result-text {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .result-actions .btn { flex: 1 1 140px; padding: 12px 14px; }
+    .copy-status { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--success); min-height: 1em; }
+    .copy-status.err { color: #dc2626; }
+    .modal-caption {
+      display: none;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .recent-list {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .recent-item {
+      padding: 9px 11px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 26px 0 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bottom-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .bottom-inner a {
+      flex: 1;
+      text-align: center;
+      padding: 11px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .bar-call { background: #0b192c; color: #ffffff; }
+    .bar-kakao { background: #fee500; color: #191919; }
+    .bar-edit { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--border); }
+    .kakao-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .kakao-box-text { flex: 1; min-width: 210px; }
+    .kakao-box-text h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .kakao-box-text p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .kakao-qr {
+      width: 112px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">P</span>
+        <span>퍼스널클린</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">서비스</a>
+        <a href="#cases">시공사례</a>
+        <a href="#faq">FAQ</a>
+        <a href="#quote">견적문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-pill">대표 100% 직영 시공 · 서울/경기 전지역</span>
+        <h1>보이지 않는 곳까지,<br>기준 있는 현장 클리닝</h1>
+        <p>가정집 에어컨·보일러·수도배관 세척부터 학교·관공서·준공·특수 시설 고압 세척까지. 하청 없이 대표가 직접 장비를 들고 시공합니다.</p>
+        <div class="hero-cta">
+          <a href="#quote" class="btn btn-dark">무료 견적 · 예약 문의</a>
+          <a href="https://pf.kakao.com/_jhDSG/chat" target="_blank" rel="noopener" class="btn btn-kakao">카카오톡 상담</a>
+          <a href="tel:01022633973" class="btn btn-line">전화 010-2263-3973</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img id="heroSlideImg" src="images/kennel.jpg" alt="퍼스널클린 대표 시공 현장" />
+        <div class="hero-dots" id="heroDots"></div>
+        <div class="hero-caption">
+          <strong id="heroSlideTitle">공공기관 탐지견훈련센터 견사</strong>
+          <span id="heroSlideSub">방수 보양 및 고압 세척 장비 직접 시공</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="trust-bar">
+      <div class="trust-cell"><strong>100% 대표 직영</strong><span>하청·외주 없는 직접 시공</span></div>
+      <div class="trust-cell"><strong>전·후 과정 촬영</strong><span>배출 오염수·내부 투명 공유</span></div>
+      <div class="trust-cell"><strong>사전 정찰 견적</strong><span>주차·층수 확인 후 추가금 없음</span></div>
+      <div class="trust-cell"><strong>가정 · 기관 대응</strong><span>단독 세대부터 대량·야간 현장까지</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 / Services</div>
+          <h2 class="sec-title">전문 시공 분야</h2>
+        </div>
+        <span class="sec-desc">현장 조건에 맞는 전용 장비로 시공합니다</span>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-item">
+          <div class="srv-num">SERVICE 01</div>
+          <h3>에어컨 완전분해 세척</h3>
+          <p>벽걸이 · 스탠드 · 시스템(4way/1way) 무풍에어컨까지 열교환기·송풍팬 고압 살균 세척 (단독·다량 세척 가능)</p>
+        </div>
+        <div class="srv-item">
+          <div class="srv-num">SERVICE 02</div>
+          <h3>보일러 배관 청소</h3>
+          <p>편난방·공기층(에어)·슬러지 제거. 개별난방 및 중앙·지역난방 분배기 라인별 고압 세척</p>
+        </div>
+        <div class="srv-item">
+          <div class="srv-num">SERVICE 03</div>
+          <h3>수도배관 청소</h3>
+          <p>싱크대·세면대·샤워기 냉수/온수 배관 내부 녹물·스케일·바이오필름 전용 장비 세척</p>
+        </div>
+        <div class="srv-item">
+          <div class="srv-num">SERVICE 04</div>
+          <h3>학교 · 관공서 · 준공 · 기타청소</h3>
+          <p>학교·기관 대청소부터 신축·리모델링 준공청소, 매장 영업 종료 후 야간 기타청소까지 맞춤 진행</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 / Portfolio</div>
+          <h2 class="sec-title">실제 시공 사례</h2>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-filter="all">전체</button>
+        <button class="tab-btn" data-filter="boiler">보일러·수도배관</button>
+        <button class="tab-btn" data-filter="ac">에어컨</button>
+        <button class="tab-btn" data-filter="public">학교·관공서</button>
+        <button class="tab-btn" data-filter="etc">준공·기타청소</button>
+      </div>
+      <div id="emptyCaseNotice" style="display:none; padding:28px 16px; text-align:center; border:1px dashed var(--border); border-radius:12px; color:var(--muted); font-size:13.5px; margin-bottom:14px;">
+        준공·야간·기타청소 현장 사례는 추가로 업데이트 예정입니다.<br>아래 견적 문의를 주시면 현장 조건에 맞는 실제 작업 사례를 바로 안내해 드립니다.
+      </div>
+      <div class="case-grid" id="caseGrid">
+        <article class="case-card" data-cat="ac" data-id="cheonan">
+          <div class="case-img-wrap">
+            <img src="images/cheonan_1.jpg" alt="천안 사무실 천장형 에어컨 75대 보양·고압세척" style="object-position: center top;" />
+            <span class="case-badge">에어컨 대량 시공 · 75대</span>
+          </div>
+          <div class="case-body">
+            <h3>천안 사무실 에어컨 75대 · 매립덕트 세척</h3>
+            <p>천장형(4way·2way·1way) 75대 완전분해 세척과 매립 덕트 고압세척을 이틀에 걸쳐 진행</p>
+            <span class="case-more">현장 사진 4장 보기 →</span>
+          </div>
+        </article>
+        <article class="case-card" data-cat="etc" data-id="junkong">
+          <div class="case-img-wrap">
+            <img src="images/junkong_floor.jpg" alt="준공 및 상가 대청소" />
+            <span class="case-badge">준공 · 기타청소 (전/후 비교)</span>
+          </div>
+          <div class="case-body">
+            <h3>신축·상가 준공 대청소</h3>
+            <p>바닥 기계 세척부터 유리벽 테이프·문짝 본드·문틀 실리콘 오염 제거까지 정밀 마감</p>
+            <span class="case-more">파트별 사진 · 전/후 비교 보기 →</span>
+          </div>
+        </article>
+        <article class="case-card" data-cat="boiler public" data-id="water_school">
+          <div class="case-img-wrap">
+            <img src="images/water_fountain.jpg" alt="학교 식수대·급식실 수도배관 세척" />
+            <span class="case-badge">학교 · 관공서 · 수도배관</span>
+          </div>
+          <div class="case-body">
+            <h3>학교 식수대·급식실 수도배관 세척</h3>
+            <p>야외 식수대·급식실·세면대 배관 내부 녹물 배출 및 맑은 물 통수 확인 완료</p>
+            <span class="case-more">사진 4장 · 작업 영상 2개 보기 →</span>
+          </div>
+        </article>
+        <article class="case-card" data-cat="public" data-id="kennel">
+          <div class="case-img-wrap">
+            <img src="images/kennel.jpg" alt="탐지견훈련센터 견사 고압 세척" />
+            <span class="case-badge">학교 · 관공서</span>
+          </div>
+          <div class="case-body">
+            <h3>공공기관 탐지견훈련센터 견사 고압 세척</h3>
+            <p>견사 내부·배수로 찌든 오염물 고압 세척 및 살균 마감까지 대규모 특수 현장 완료</p>
+            <span class="case-more">현장 사진 3장 보기 →</span>
+          </div>
+        </article>
+        <article class="case-card" data-cat="ac" data-id="ac">
+          <div class="case-img-wrap">
+            <img src="images/guri_ac.jpg" alt="삼성 무풍 스탠드 에어컨 완전분해 세척" />
+            <span class="case-badge">에어컨 분해세척 (전/후 비교)</span>
+          </div>
+          <div class="case-body">
+            <h3>삼성 무풍 에어컨 정밀 분해세척</h3>
+            <p>앞 타공 패널부터 도어·서큘레이터 팬·내부 그릴까지 4개 파트 세척 전·후 공개</p>
+            <span class="case-more">전/후 4개 파트 비교 보기 →</span>
+          </div>
+        </article>
+        <article class="case-card" data-cat="boiler" data-id="boiler">
+          <div class="case-img-wrap">
+            <img src="images/boiler_indiv1.jpg" alt="보일러 배관 청소" />
+            <span class="case-badge">보일러 배관 (개별 · 중앙 · 지역)</span>
+          </div>
+          <div class="case-body">
+            <h3>보일러 배관 청소</h3>
+            <p>개별·중앙·지역난방 구조에 맞춰 본체 직결 또는 분배기 라인별 고압 세척 진행</p>
+            <span class="case-more">난방 방식별 사진 · 영상 보기 →</span>
+          </div>
+        </article>
+        <article class="case-card" data-cat="public" data-id="school">
+          <div class="case-img-wrap">
+            <img src="images/munsan.jpg" alt="경기도 고등학교 교실·복도 대청소" />
+            <span class="case-badge">학교 · 관공서</span>
+          </div>
+          <div class="case-body">
+            <h3>경기도 고등학교 교실·복도 대청소</h3>
+            <p>바닥 기계 세척 및 창틀·유리창 정밀 클리닝으로 쾌적한 학습 환경 조성</p>
+            <span class="case-more">현장 사진 3장 보기 →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 / Blog</div>
+          <h2 class="sec-title">시공 기록 · 네이버 블로그</h2>
+        </div>
+        <span class="sec-desc">현장 사진과 작업 과정을 네이버 블로그에 정리합니다</span>
+      </div>
+      <div class="blog-grid">
+        <a class="blog-card" href="https://m.blog.naver.com/personalcare_/224516275579" target="_blank" rel="noopener">
+          <div class="blog-img-wrap">
+            <img src="images/munsan.jpg" alt="파주 고등학교 강당·교실·복도 전체 청소" />
+            <span class="blog-badge">학교 · 대청소</span>
+          </div>
+          <div class="blog-body">
+            <span class="blog-date">2026.12.18</span>
+            <h3>파주 고등학교 강당부터 복도까지, 학교 전체 청소 깔끔하게 마무리!</h3>
+            <p>강당 카펫 청소와 무대 테이프 자국 제거, 특별실·교실 마루광택기 세척, 복도 점자블록 손걸레 마무리까지 진행했습니다.</p>
+            <span class="blog-more">블로그에서 전체 과정 보기 →</span>
+          </div>
+        </a>
+        <a class="blog-card" href="https://m.blog.naver.com/personalcare_/224516260033" target="_blank" rel="noopener">
+          <div class="blog-img-wrap">
+            <img src="images/blog_boiler_central.jpg" alt="중앙난방 보일러배관 세척 분배기" />
+            <span class="blog-badge">보일러 배관 · 중앙난방</span>
+          </div>
+          <div class="blog-body">
+            <span class="blog-date">2026.12.17</span>
+            <h3>중앙난방 보일러배관 세척</h3>
+            <p>분배기 라인별 밸브를 하나씩 잠가가며 녹물과 슬러지를 배출하고, 에어 빼기와 누수 점검, 열화상 확인까지 진행했습니다.</p>
+            <span class="blog-more">블로그에서 전체 과정 보기 →</span>
+          </div>
+        </a>
+        <a class="blog-card" href="https://m.blog.naver.com/personalcare_/224516285538" target="_blank" rel="noopener">
+          <div class="blog-img-wrap">
+            <img src="images/kennel.jpg" alt="탐지견훈련센터 견사·배수로 고압세척" />
+            <span class="blog-badge">관공서 · 특수청소</span>
+          </div>
+          <div class="blog-body">
+            <span class="blog-date">2026.12.16</span>
+            <h3>탐지견훈련센터 고압세척, A동·B동 바닥부터 견사·배수로까지 깔끔하게</h3>
+            <p>A동·B동 바닥 전체와 견사, 배수로까지 친환경 세제를 도포한 뒤 고압세척으로 털과 찌든 때를 정리했습니다.</p>
+            <span class="blog-more">블로그에서 전체 과정 보기 →</span>
+          </div>
+        </a>
+        <a class="blog-card" href="https://m.blog.naver.com/personalcare_/224516257178" target="_blank" rel="noopener">
+          <div class="blog-img-wrap">
+            <img src="images/blog_boiler_indiv.jpg" alt="경동나비엔 개별난방 보일러 배관 세척" style="object-position: center 35%;" />
+            <span class="blog-badge">보일러 배관 · 개별난방</span>
+          </div>
+          <div class="blog-body">
+            <span class="blog-date">2026.12.15</span>
+            <h3>경동나비엔 개별난방 보일러 배관 세척</h3>
+            <p>보일러 하단 배관과 분배기에 장비를 연결해 라인별 녹물·슬러지를 세척하고, 에어 빼기와 난방 순환 확인까지 마쳤습니다.</p>
+            <span class="blog-more">블로그에서 전체 과정 보기 →</span>
+          </div>
+        </a>
+      </div>
+      <div class="blog-all">
+        <a class="btn btn-line" href="https://blog.naver.com/personalcare_" target="_blank" rel="noopener">네이버 블로그 전체 글 보기 (blog.naver.com/personalcare_)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 / Self Check</div>
+          <h2 class="sec-title">이런 증상이 보이면 바로 문의하세요</h2>
+        </div>
+        <span class="sec-desc">누르시면 아래 견적 폼으로 바로 이어집니다</span>
+      </div>
+      <div class="symptom-grid">
+        <div class="symptom-card" data-jump="에어컨 분해세척">
+          <div class="symptom-label">에어컨 클리닝</div>
+          <h3>틀자마자 퀴퀴한 냄새가 날 때</h3>
+          <ul>
+            <li>· 송풍구 안쪽 검은 곰팡이가 보임</li>
+            <li>· 찬바람이 약해지고 물이 떨어짐</li>
+            <li>· 가정집부터 사무실·학교 대량 세척</li>
+          </ul>
+          <span class="symptom-link">에어컨 견적 문의 →</span>
+        </div>
+        <div class="symptom-card" data-jump="보일러 배관 청소">
+          <div class="symptom-label">보일러 배관</div>
+          <h3>방마다 온도가 다르고 냉골일 때</h3>
+          <ul>
+            <li>· 거실만 따뜻하고 안방·작은방은 차가움</li>
+            <li>· 난방비는 나오는데 바닥이 미지근함</li>
+            <li>· 분배기 에어 참 및 슬러지 누적</li>
+          </ul>
+          <span class="symptom-link">보일러 견적 문의 →</span>
+        </div>
+        <div class="symptom-card" data-jump="수도배관 청소">
+          <div class="symptom-label">수도 배관</div>
+          <h3>수압이 약하거나 녹물이 나올 때</h3>
+          <ul>
+            <li>· 아침 첫 물이나 단수 후 갈색 물 배출</li>
+            <li>· 샤워기 필터가 며칠 만에 변색됨</li>
+            <li>· 냉수·온수 배관 동시 전용 장비 세척</li>
+          </ul>
+          <span class="symptom-link">수도배관 견적 문의 →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 / FAQ</div>
+          <h2 class="sec-title">자주 묻는 질문</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">현장에 가서 비용이 갑자기 올라가진 않나요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">사전에 기종·평수·주차·엘리베이터(반층 계단 포함) 조건을 먼저 확인한 뒤 안내해 드린 견적 그대로 진행합니다. 현장에서 임의로 비용을 올리지 않습니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">작업 시간은 보통 얼마나 걸리나요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">에어컨 분해세척은 1대당 약 1~1.5시간, 보일러 배관이나 수도배관 청소는 일반 가정집 기준 1~2시간 내외로 완료됩니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">하청 업체나 아르바이트 기사가 오나요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">아닙니다. 퍼스널클린은 하청 없이 대표가 직접 방문해 처음부터 마감 확인까지 책임 시공합니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">학교·관공서·야간 청소 및 현금영수증 발행도 되나요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">네, 가능합니다. 학교·기관·준공 대청소와 영업 종료 후 야간 작업도 일정에 맞춰 진행하며, 현금영수증(지출증빙용) 발행이 가능합니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">06 / Contact & Booking</div>
+          <h2 class="sec-title">간편 견적 문의 · 예약 신청</h2>
+        </div>
+      </div>
+      <div class="form-box">
+        <form id="quoteForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="service">서비스 종류</label>
+              <select id="service" required>
+                <option value="에어컨 분해세척">에어컨 분해세척</option>
+                <option value="보일러 배관 청소">보일러 배관 청소</option>
+                <option value="수도배관 청소">수도배관 청소</option>
+                <option value="학교 · 준공 · 야간 청소">학교 · 준공 · 관공서 · 야간 청소</option>
+              </select>
+            </div>
+            <div class="field" id="subFieldAc">
+              <label for="acType">에어컨 종류 · 대수 (필수)</label>
+              <div style="display:flex; gap:8px;">
+                <select id="acType" style="flex:1.2;">
+                  <option value="벽걸이">벽걸이</option>
+                  <option value="스탠드">스탠드</option>
+                  <option value="시스템(천장형)">시스템(천장형)</option>
+                  <option value="투인원(2in1)">투인원(2in1)</option>
+                  <option value="혼합 (메모 기재)">혼합</option>
+                </select>
+                <select id="acCount" style="flex:0.8;">
+                  <option value="1대">1대</option>
+                  <option value="2대">2대</option>
+                  <option value="3대">3대</option>
+                  <option value="4대">4대</option>
+                  <option value="5대 이상">5대 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" id="subFieldBoiler" style="display:none;">
+              <label for="boilerType">난방 방식 (필수)</label>
+              <select id="boilerType">
+                <option value="개별난방">개별난방</option>
+                <option value="중앙난방">중앙난방</option>
+                <option value="지역난방">지역난방</option>
+                <option value="잘 모르겠음">잘 모르겠음</option>
+              </select>
+            </div>
+            <div class="field" id="subFieldWater" style="display:none;">
+              <label for="waterType">수도배관 범위 (필수)</label>
+              <select id="waterType">
+                <option value="냉수 + 온수 둘 다">냉수 + 온수 둘 다</option>
+                <option value="냉수 배관만">냉수 배관만</option>
+                <option value="온수 배관만">온수 배관만</option>
+              </select>
+            </div>
+            <div class="field" id="subFieldEtc" style="display:none;">
+              <label for="etcType">청소 유형 (필수) · 평수 (선택)</label>
+              <div style="display:flex; gap:8px;">
+                <select id="etcType" style="flex:1.2;">
+                  <option value="준공 청소">준공 청소</option>
+                  <option value="학교 · 관공서 청소">학교 · 관공서 청소</option>
+                  <option value="야간 청소 문의">야간 청소 문의</option>
+                  <option value="기타 대청소">기타 대청소</option>
+                </select>
+                <input id="etcArea" type="text" placeholder="평수 (예: 35평)" style="flex:0.8;" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="region">시공 지역 (시/구/동)</label>
+              <input id="region" type="text" placeholder="예: 서울 노원구 / 남양주 별내" required />
+            </div>
+            <div class="field">
+              <label for="date">희망 날짜</label>
+              <input id="date" type="date" />
+              <div id="dateWarn" class="date-warn" role="alert" style="display:none;"></div>
+            </div>
+            <div class="field">
+              <label for="timeSlot">희망 시간대</label>
+              <select id="timeSlot">
+                <option value="">선택해 주세요 (협의 가능)</option>
+                <option value="오전 9~12시">오전 9~12시</option>
+                <option value="오후 1~5시">오후 1~5시</option>
+                <option value="시간 협의">시간 협의</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="phone">연락처</label>
+              <input id="phone" type="tel" placeholder="010-0000-0000" required />
+            </div>
+            <div class="field">
+              <label for="parking">주차 가능 여부 (필수)</label>
+              <select id="parking" required>
+                <option value="">선택해 주세요</option>
+                <option value="주차 가능 (무료/방문자 주차)">주차 가능 (무료/방문자 주차)</option>
+                <option value="유료 주차 / 인근 주차">유료 주차 / 인근 주차</option>
+                <option value="주차 불가 (협의 필요)">주차 불가 (협의 필요)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="elevator">엘리베이터 유무 (필수)</label>
+              <select id="elevator" required>
+                <option value="">선택해 주세요</option>
+                <option value="엘베 있음 (평지/바로 연결)">있음 (평지 / 바로 연결)</option>
+                <option value="엘베 있음 (반층 계단 있음)">있음 (반층 계단 있음)</option>
+                <option value="엘베 없음 (계단 이용)">없음 (계단 이용)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="photos">현장 사진 첨부 (선택 · 최대 4장, 15MB 이내)</label>
+              <input id="photos" type="file" accept="image/*" multiple />
+              <small style="color:var(--muted); font-size:12px;">※ 동영상 등 큰 파일은 010-2263-3973 문자로 보내 주세요.</small>
+              <div id="photoWarn" style="display:none; color:#dc2626; font-size:12.5px; font-weight:600; margin-top:2px;"></div>
+              <div id="photoPreview" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;"></div>
+            </div>
+            <div class="field full">
+              <label for="memo">상세 내용 (대수 / 난방 방식 / 증상 등)</label>
+              <textarea id="memo" placeholder="예: 시스템에어컨 2대, 또는 보일러 편난방 증상"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">견적 · 예약 문의 남기기</button>
+        </form>
+        <div class="result-box" id="resultBox" aria-live="polite">
+          <strong id="resultTitle">문의 내용이 정리되었습니다</strong>
+          <p class="result-hint" id="resultHint">아래 내용을 길게 눌러 복사한 뒤 문자(010-2263-3973)로 보내 주세요.</p>
+          <div class="result-text" id="resultText" tabindex="0"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-dark" id="copyBtn">문의 내용 복사</button>
+            <a href="tel:01022633973" class="btn btn-line">전화 상담</a>
+          </div>
+          <div class="copy-status" id="copyStatus"></div>
+        </div>
+        <div class="recent-list" id="recentWrap" style="display:none;">
+          <strong>최근 문의 내역 (이 브라우저에 저장)</strong>
+          <div id="recentItems"></div>
+        </div>
+      </div>
+
+      <div class="kakao-box">
+        <div class="kakao-box-text">
+          <h3>카카오톡 채널로 사진·동영상 바로 보내기</h3>
+          <p>동영상 첨부나 빠른 일정 확인이 필요하시면 퍼스널클린 카카오톡 채널로 편하게 말씀해 주세요.</p>
+          <a href="https://pf.kakao.com/_jhDSG/chat" target="_blank" rel="noopener" class="btn btn-kakao">카카오톡 1:1 채팅 열기 →</a>
+        </div>
+        <img src="images/kakao_qr.jpg" alt="퍼스널클린 카카오톡 채널 QR 코드" class="kakao-qr" />
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong>퍼스널클린</strong> · 대표 직접 시공<br>
+      문의전화 010-2263-3973 · 서울 / 경기 전지역 출장
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <a href="https://blog.naver.com/personalcare_" target="_blank" rel="noopener" style="padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-size:12px; font-weight:700; text-decoration:none;">네이버 블로그</a>
+        <a href="https://www.daangn.com/kr/local-profile/p3dqvhyy11ss/" target="_blank" rel="noopener" style="padding:7px 14px; border-radius:999px; background:#ff6f0f; color:#ffffff; font-size:12px; font-weight:700; text-decoration:none;">당근 비즈프로필</a>
+        <a href="https://www.instagram.com/_personal_clean/" target="_blank" rel="noopener" style="padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-size:12px; font-weight:700; text-decoration:none;">인스타그램 @_personal_clean</a>
+        <a href="https://pf.kakao.com/_jhDSG/chat" target="_blank" rel="noopener" style="padding:7px 14px; border-radius:999px; background:#fee500; color:#191919; font-size:12px; font-weight:700; text-decoration:none;">카카오톡 채널</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="caseModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="sec-kicker" id="modalTag">PORTFOLIO</div>
+          <h3 id="modalTitle" style="font-size:17px; font-weight:800;"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="tabs" id="modalSubTabs" style="display:none; margin-bottom:12px;"></div>
+      <img id="modalMainImg" class="modal-main-img" src="" alt="" />
+      <video id="modalMainVideo" class="modal-main-video" controls playsinline style="display:none;"></video>
+      <p class="modal-caption" id="modalCaption"></p>
+      <div class="modal-thumbs" id="modalThumbs"></div>
+      <div class="compare-list" id="modalCompareWrap" style="display:none;"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <a class="modal-blog-link" id="modalBlogLink" href="#" target="_blank" rel="noopener" hidden>이 현장 블로그 포스팅 보기 →</a>
+      <button type="button" class="submit-btn" id="modalQuoteBtn" style="margin-top:14px;">이 시공으로 견적 문의하기</button>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <a href="tel:01022633973" class="bar-call">전화 상담</a>
+      <a href="https://pf.kakao.com/_jhDSG/chat" target="_blank" rel="noopener" class="bar-kakao">카카오톡 상담</a>
+      <a href="prompt:퍼스널클린 홈페이지 시안에서 수정하고 싶은 부분이 있어요." class="bar-edit">시안 수정</a>
+    </div>
+  </div>
+
+  <script>
+    /* ═══════════════════════════════════════════════════════════════
+       퍼스널클린 홈페이지 ↔ 운영 보드 연동 도우미
+       · 웹(Vercel/Cloudflare 등)에서는 운영 보드 API 와 직접 통신합니다.
+       · 미니앱(픽클) 샌드박스처럼 외부 요청이 막힌 환경에서는 조용히 실패하고
+         기존처럼 '문자 복사' 안내로 넘어갑니다.
+       ═══════════════════════════════════════════════════════════════ */
+    window.PCHome = (function () {
+      var API_BASE = 'https://personalclean.vercel.app';
+      var CLOSED_DATES_URL = API_BASE + '/api/closed-dates';
+      var INQUIRY_URL = API_BASE + '/api/homepage-inquiry';
+      var CLOSED_MESSAGE = '선택하신 날짜는 예약이 마감되었습니다. 다른 날짜를 골라 주세요.';
+      var SUCCESS_MESSAGE = '접수되었습니다! 확인 후 010-2263-3973으로 연락드리겠습니다.';
+      var FALLBACK_HINT = '아래 내용을 길게 눌러 복사한 뒤 문자(010-2263-3973)로 보내 주세요.';
+
+      function isValidYmd(s) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+        if (!m) return false;
+        var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+        if (mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+        var d = new Date(y, mo - 1, da);
+        return d.getFullYear() === y && d.getMonth() === mo - 1 && d.getDate() === da;
+      }
+      function normalizeDateList(input) {
+        var arr = Array.isArray(input) ? input : [];
+        var out = [];
+        arr.forEach(function (v) {
+          var s = String(v == null ? '' : v).trim();
+          if (isValidYmd(s) && out.indexOf(s) < 0) out.push(s);
+        });
+        return out.sort();
+      }
+      function hasClosedDate(list, date) {
+        var s = String(date || '').trim();
+        return !!s && Array.isArray(list) && list.indexOf(s) >= 0;
+      }
+      function buildInquiryPayload(entry) {
+        var lines = [];
+        if (entry.parking) lines.push('주차: ' + entry.parking);
+        if (entry.elevator) lines.push('엘리베이터: ' + entry.elevator);
+        if (entry.photoCount) lines.push('현장 사진: ' + entry.photoCount + '장 (문자로 별도 발송)');
+        if (entry.memo) lines.push('요청 내용: ' + entry.memo);
+        return {
+          customer_name: '',
+          phone: String(entry.phone || ''),
+          region: String(entry.region || ''),
+          address: String(entry.region || ''),
+          service: String(entry.service || ''),
+          detail: String(entry.detail || ''),
+          desired_date: String(entry.date || ''),
+          desired_time: String(entry.timeSlot || ''),
+          note: lines.join('\n')
+        };
+      }
+      /* 서버 응답을 화면 문구로 바꿉니다.
+         반환: { mode: 'sent' | 'rejected' | 'fallback', title, hint } */
+      function interpretResponse(resOk, status, data) {
+        if (resOk && data && data.ok === true) {
+          return { mode: 'sent', title: '접수되었습니다!', hint: (data.message || SUCCESS_MESSAGE) };
+        }
+        if (data && data.ok === false && (status === 400 || status === 409 || status === 429)) {
+          if (data.error === 'closed_date') {
+            return { mode: 'rejected', title: '예약이 마감된 날짜입니다', hint: (data.message || CLOSED_MESSAGE) };
+          }
+          return { mode: 'rejected', title: '접수하지 못했습니다', hint: (data.message || '입력한 내용을 확인해 주세요.') };
+        }
+        return { mode: 'fallback', title: '문의 내용이 정리되었습니다', hint: FALLBACK_HINT };
+      }
+      return {
+        API_BASE: API_BASE,
+        CLOSED_DATES_URL: CLOSED_DATES_URL,
+        INQUIRY_URL: INQUIRY_URL,
+        CLOSED_MESSAGE: CLOSED_MESSAGE,
+        SUCCESS_MESSAGE: SUCCESS_MESSAGE,
+        FALLBACK_HINT: FALLBACK_HINT,
+        isValidYmd: isValidYmd,
+        normalizeDateList: normalizeDateList,
+        hasClosedDate: hasClosedDate,
+        buildInquiryPayload: buildInquiryPayload,
+        interpretResponse: interpretResponse
+      };
+    })();
+  </script>
+
+  <script>
+    const heroSlides = [
+      { src: 'images/kennel.jpg', title: '공공기관 탐지견훈련센터 견사', sub: '방수 보양 및 고압 세척 장비 직접 시공' },
+      { src: 'images/guri_ac.jpg', title: '에어컨 정밀 분해 살균 세척', sub: '앞 패널·도어·송풍팬 내부 곰팡이 완전 제거' },
+      { src: 'images/water_fountain.jpg', title: '학교 식수대·수도배관 세척', sub: '급식실·식수대·세면대 배관 녹물 및 스케일 제거' },
+      { src: 'images/boiler_indiv1.jpg', title: '보일러 배관 고압 세척', sub: '개별·중앙·지역난방 구조별 정밀 세척' },
+      { src: 'images/junkong_floor.jpg', title: '신축·상가 준공 대청소', sub: '바닥 기계 세척·유리·문짝 본드 및 실리콘 제거' },
+      { src: 'images/munsan.jpg', title: '학교·준공·야간 대청소', sub: '바닥 기계 세척 및 창틀·유리창 정밀 클리닝' },
+    ];
+    const heroImg = document.getElementById('heroSlideImg');
+    const heroTitle = document.getElementById('heroSlideTitle');
+    const heroSub = document.getElementById('heroSlideSub');
+    const heroDots = document.getElementById('heroDots');
+    let heroIdx = 0;
+
+    function showHeroSlide(idx) {
+      heroIdx = idx % heroSlides.length;
+      const s = heroSlides[heroIdx];
+      heroImg.style.opacity = '0.35';
+      setTimeout(() => {
+        heroImg.src = s.src;
+        heroTitle.textContent = s.title;
+        heroSub.textContent = s.sub;
+        heroImg.style.opacity = '1';
+      }, 150);
+      heroDots.querySelectorAll('.hero-dot-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === heroIdx);
+      });
+    }
+
+    heroSlides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hero-dot-btn' + (i === 0 ? ' active' : '');
+      b.addEventListener('click', () => showHeroSlide(i));
+      heroDots.appendChild(b);
+    });
+    setInterval(() => showHeroSlide(heroIdx + 1), 3800);
+
+    const caseData = {
+      cheonan: {
+        tag: '에어컨 대량 시공 · 천장형 + 매립덕트',
+        title: '천안 사무실 에어컨 75대 · 매립덕트 세척',
+        desc: '천안 상가·사무실 천장형(4way·2way·1way)과 매립 덕트 총 75대를 이틀에 걸쳐 세척했습니다. 세척 가방으로 보양한 뒤 팬·모터를 완전히 분해해 고압 세척하고, 매립 덕트는 안쪽에 약품을 도포한 뒤 고압 세척으로 밀어냈습니다.',
+        service: '에어컨 분해세척',
+        items: [
+          { type: 'img', src: 'images/cheonan_1.jpg', caption: '1. 현장 보양 및 고압세척' },
+          { type: 'img', src: 'images/cheonan_2.jpg', caption: '2. 팬·모터 완전분해' },
+          { type: 'img', src: 'images/cheonan_3.jpg', caption: '3. 매립 덕트 고압분사' },
+          { type: 'img', src: 'images/cheonan_4.jpg', caption: '4. 세척 완료 (LG WHISEN 천장형 4way)' },
+        ],
+      },
+      junkong: {
+        tag: '준공 · 상가 대청소',
+        title: '신축·상가 준공 대청소',
+        service: '학교 · 준공 · 야간 청소',
+        subgroups: [
+          {
+            label: '바닥 · 유리 준공',
+            desc: '전용 마루 광택기(돌돌이) 바닥 세척과 유리벽 보양 테이프·공사 분진 제거 작업입니다.',
+            items: [
+              { type: 'img', src: 'images/junkong_floor.jpg' },
+              { type: 'img', src: 'images/junkong_glass_after2.jpg' },
+              { type: 'img', src: 'images/junkong_glass_after.jpg' },
+            ],
+            compares: [
+              { title: '유리 격벽 보양 테이프 · 스티커 제거', before: 'images/junkong_glass_before.jpg', after: 'images/junkong_glass_after2.jpg' },
+            ],
+          },
+          {
+            label: '문짝 · 문틀 본드제거',
+            desc: '공사 중 묻은 우드 문짝 본드 자국과 문틀 실리콘·연필·분진 자국을 손상 없이 제거했습니다.',
+            items: [],
+            compares: [
+              { title: '1. 우드 문짝 본드 · 보양 자국', before: 'images/junkong_door_before.jpg', after: 'images/junkong_door_after.jpg' },
+              { title: '2. 화이트 문틀 실리콘 · 오염', before: 'images/junkong_frame_before.jpg', after: 'images/junkong_frame_after.jpg' },
+            ],
+          },
+        ],
+      },
+      water_school: {
+        tag: '학교 · 수도배관 세척',
+        title: '학교 식수대·급식실 수도배관 세척',
+        desc: '학교 야외 식수대, 급식실 조리실, 교내 세면대 배관까지 전용 장비를 연결해 내부 녹물과 이물질을 말끔히 배출했습니다.',
+        service: '수도배관 청소',
+        items: [
+          { type: 'img', src: 'images/water_fountain.jpg' },
+          { type: 'img', src: 'images/water_kitchen.jpg' },
+          { type: 'img', src: 'images/water_rust.jpg' },
+          { type: 'img', src: 'images/water_tank.jpg' },
+          { type: 'img', src: 'images/water_v1.gif', isGif: true, label: '녹물 배출' },
+          { type: 'img', src: 'images/water_v2.gif', isGif: true, label: '배관 세척' },
+        ],
+      },
+      kennel: {
+        tag: '관공서 · 특수청소',
+        title: '공공기관 탐지견훈련센터 견사 고압 세척',
+        desc: '견사 내부 및 배수로에 찌든 오염물과 털·이물질을 고압 세척 장비로 말끔히 제거하고 살균 건조까지 진행했습니다.',
+        service: '학교 · 준공 · 야간 청소',
+        blogUrl: 'https://m.blog.naver.com/personalcare_/224516285538',
+        items: [
+          { type: 'img', src: 'images/kennel.jpg' },
+          { type: 'img', src: 'images/kennel2.jpg' },
+          { type: 'img', src: 'images/kennel3.jpg' },
+        ],
+      },
+      ac: {
+        tag: '에어컨 분해세척 · 전/후 비교',
+        title: '삼성 무풍 에어컨 정밀 분해세척',
+        desc: '눈에 보이는 앞 타공 패널부터 보이지 않는 안쪽 도어·팬·그릴까지 부위별 세척 전후 차이입니다.',
+        service: '에어컨 분해세척',
+        items: [],
+        compares: [
+          { title: '1. 앞 무풍 타공 패널', before: 'images/ac_panel_before.jpg', after: 'images/guri_ac3.jpg' },
+          { title: '2. 무풍 도어 안쪽 곰팡이', before: 'images/ac_door_before.jpg', after: 'images/ac_door_after.jpg' },
+          { title: '3. 서큘레이터 팬 오염', before: 'images/guri_ac2.jpg', after: 'images/ac_fan_after.jpg' },
+          { title: '4. 내부 그릴 · 송풍구', before: 'images/ac_grill_before.jpg', after: 'images/ac_grill_after.jpg' },
+        ],
+      },
+      boiler: {
+        tag: '보일러 배관 청소',
+        title: '보일러 배관 청소 (개별 · 중앙 · 지역난방)',
+        service: '보일러 배관 청소',
+        subgroups: [
+          {
+            label: '개별난방',
+            blogUrl: 'https://m.blog.naver.com/personalcare_/224516257178',
+            desc: '가정용 가스·기름 보일러(나비엔·린나이 등) 본체 직결 후 배관 내 녹물과 스케일을 배출합니다.',
+            items: [
+              { type: 'img', src: 'images/boiler_indiv1.jpg' },
+              { type: 'img', src: 'images/boiler_indiv2.jpg' },
+              { type: 'img', src: 'images/boiler_indiv3.jpg' },
+              { type: 'img', src: 'images/boiler_indiv_v.gif', isGif: true, label: '개별 세척' },
+            ],
+          },
+          {
+            label: '중앙 · 지역난방',
+            blogUrl: 'https://m.blog.naver.com/personalcare_/224516260033',
+            desc: '아파트·대형 단지 세대 분배기(8구 등) 라인별로 고압 세척과 에어 빼기를 진행해 편난방과 유량 불균형을 잡습니다.',
+            items: [
+              { type: 'img', src: 'images/banpo2.jpg' },
+              { type: 'img', src: 'images/banpo3.jpg' },
+              { type: 'img', src: 'images/banpo.jpg' },
+              { type: 'img', src: 'images/banpo_v.gif', isGif: true, label: '슬러지 배출' },
+            ],
+          },
+        ],
+      },
+      school: {
+        tag: '학교 · 대청소',
+        title: '경기도 고등학교 교실·복도 대청소',
+        desc: '대규모 교실·복도 바닥 기계 세척과 창틀·유리창 정밀 클리닝을 통해 쾌적한 학습 환경을 만들었습니다.',
+        service: '학교 · 준공 · 야간 청소',
+        blogUrl: 'https://m.blog.naver.com/personalcare_/224516275579',
+        items: [
+          { type: 'img', src: 'images/munsan.jpg' },
+          { type: 'img', src: 'images/munsan2.jpg' },
+          { type: 'img', src: 'images/munsan3.jpg' },
+        ],
+      },
+    };
+
+    const modal = document.getElementById('caseModal');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMainImg = document.getElementById('modalMainImg');
+    const modalMainVideo = document.getElementById('modalMainVideo');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalSubTabs = document.getElementById('modalSubTabs');
+    const modalThumbs = document.getElementById('modalThumbs');
+    const modalCompareWrap = document.getElementById('modalCompareWrap');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalQuoteBtn = document.getElementById('modalQuoteBtn');
+    const modalBlogLink = document.getElementById('modalBlogLink');
+    let currentModalService = '에어컨 분해세척';
+
+    function setModalBlogLink(url) {
+      if (url) {
+        modalBlogLink.href = url;
+        modalBlogLink.hidden = false;
+      } else {
+        modalBlogLink.removeAttribute('href');
+        modalBlogLink.hidden = true;
+      }
+    }
+
+    function showModalItem(item) {
+      if (item.type === 'video') {
+        modalMainImg.style.display = 'none';
+        modalMainVideo.style.display = 'block';
+        modalMainVideo.src = item.src;
+        modalMainVideo.play().catch(() => {});
+      } else {
+        modalMainVideo.pause();
+        modalMainVideo.style.display = 'none';
+        modalMainImg.style.display = 'block';
+        modalMainImg.src = item.src;
+      }
+      if (item.caption) {
+        modalCaption.textContent = item.caption;
+        modalCaption.style.display = 'block';
+      } else {
+        modalCaption.textContent = '';
+        modalCaption.style.display = 'none';
+      }
+    }
+
+    function renderModalItems(items) {
+      modalThumbs.innerHTML = '';
+      if (items && items.length) {
+        modalThumbs.style.display = 'grid';
+        showModalItem(items[0]);
+        items.forEach((item, i) => {
+          let el;
+          if (item.isGif) {
+            el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'modal-video-btn';
+            el.innerHTML = '▶<br>' + item.label;
+          } else {
+            el = document.createElement('img');
+            el.src = item.src;
+          }
+          if (i === 0) el.classList.add('active');
+          el.addEventListener('click', () => {
+            showModalItem(item);
+            modalThumbs.querySelectorAll('img, .modal-video-btn').forEach(x => x.classList.remove('active'));
+            el.classList.add('active');
+          });
+          modalThumbs.appendChild(el);
+        });
+      } else {
+        modalMainVideo.pause();
+        modalMainVideo.style.display = 'none';
+        modalMainImg.style.display = 'none';
+        modalThumbs.style.display = 'none';
+        modalCaption.style.display = 'none';
+        modalCaption.textContent = '';
+      }
+    }
+
+    function renderModalCompares(compares) {
+      if (compares && compares.length) {
+        modalCompareWrap.style.display = 'flex';
+        modalCompareWrap.innerHTML = compares.map(c => `
+          <div class="compare-row">
+            <div class="compare-title">${c.title}</div>
+            <div class="compare-pair">
+              <div class="compare-side"><img src="${c.before}" alt="세척 전" /><span class="compare-badge badge-before">작업 전</span></div>
+              <div class="compare-side"><img src="${c.after}" alt="세척 후" /><span class="compare-badge badge-after">작업 후</span></div>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        modalCompareWrap.style.display = 'none';
+        modalCompareWrap.innerHTML = '';
+      }
+    }
+
+    const buttons = document.querySelectorAll('.tab-btn:not(#modalSubTabs .tab-btn)');
+    const cards = document.querySelectorAll('.case-card');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const d = caseData[card.dataset.id];
+        if (!d) return;
+        currentModalService = d.service;
+        modalTag.textContent = d.tag;
+        modalTitle.textContent = d.title;
+
+        if (d.subgroups && d.subgroups.length) {
+          modalSubTabs.style.display = 'flex';
+          modalSubTabs.innerHTML = '';
+          d.subgroups.forEach((sg, idx) => {
+            const sb = document.createElement('button');
+            sb.type = 'button';
+            sb.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+            sb.textContent = sg.label;
+            sb.addEventListener('click', () => {
+              modalSubTabs.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+              sb.classList.add('active');
+              modalDesc.textContent = sg.desc;
+              renderModalItems(sg.items);
+              renderModalCompares(sg.compares);
+              setModalBlogLink(sg.blogUrl);
+            });
+            modalSubTabs.appendChild(sb);
+          });
+          modalDesc.textContent = d.subgroups[0].desc;
+          renderModalItems(d.subgroups[0].items);
+          renderModalCompares(d.subgroups[0].compares);
+          setModalBlogLink(d.subgroups[0].blogUrl);
+        } else {
+          modalSubTabs.style.display = 'none';
+          modalSubTabs.innerHTML = '';
+          modalDesc.textContent = d.desc;
+          renderModalItems(d.items);
+          renderModalCompares(d.compares);
+          setModalBlogLink(d.blogUrl);
+        }
+        modal.classList.add('open');
+      });
+    });
+
+    function closeModal() {
+      modalMainVideo.pause();
+      modal.classList.remove('open');
+    }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    modalQuoteBtn.addEventListener('click', () => {
+      closeModal();
+      serviceSelect.value = currentModalService;
+      syncSubFields();
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const emptyCaseNotice = document.getElementById('emptyCaseNotice');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const cats = (card.dataset.cat || '').split(' ');
+          const show = filter === 'all' || cats.includes(filter);
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+        emptyCaseNotice.style.display = visibleCount === 0 ? 'block' : 'none';
+      });
+    });
+
+    const serviceSelect = document.getElementById('service');
+    const subFields = {
+      '에어컨 분해세척': document.getElementById('subFieldAc'),
+      '보일러 배관 청소': document.getElementById('subFieldBoiler'),
+      '수도배관 청소': document.getElementById('subFieldWater'),
+      '학교 · 준공 · 야간 청소': document.getElementById('subFieldEtc'),
+    };
+    function syncSubFields() {
+      const val = serviceSelect.value;
+      Object.entries(subFields).forEach(([k, el]) => {
+        el.style.display = (k === val) ? 'flex' : 'none';
+      });
+    }
+    serviceSelect.addEventListener('change', syncSubFields);
+    syncSubFields();
+
+    document.querySelectorAll('.symptom-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const target = card.dataset.jump;
+        serviceSelect.value = target;
+        syncSubFields();
+        document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.toggle('open');
+        btn.querySelector('.faq-plus').textContent = isOpen ? '−' : '+';
+      });
+    });
+
+    const photoInput = document.getElementById('photos');
+    const photoPreview = document.getElementById('photoPreview');
+    const photoWarn = document.getElementById('photoWarn');
+    let photoCount = 0;
+    photoInput.addEventListener('change', () => {
+      photoPreview.innerHTML = '';
+      photoWarn.style.display = 'none';
+      const rawFiles = Array.from(photoInput.files || []);
+      const files = rawFiles.slice(0, 4);
+      const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
+      if (rawFiles.length > 4) {
+        photoWarn.textContent = '사진은 최대 4장까지만 첨부됩니다. (앞 4장만 적용)';
+        photoWarn.style.display = 'block';
+      } else if (totalBytes > 15 * 1024 * 1024) {
+        photoWarn.textContent = '사진 총 용량이 15MB를 초과했습니다. 장수를 줄여서 선택해 주세요.';
+        photoWarn.style.display = 'block';
+        photoInput.value = '';
+        photoCount = 0;
+        return;
+      }
+      photoCount = files.length;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          img.style.width = '64px';
+          img.style.height = '64px';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = '8px';
+          img.style.border = '1px solid var(--border)';
+          photoPreview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    const form = document.getElementById('quoteForm');
+    const resultBox = document.getElementById('resultBox');
+    const resultText = document.getElementById('resultText');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyStatus = document.getElementById('copyStatus');
+    const recentWrap = document.getElementById('recentWrap');
+    const recentItems = document.getElementById('recentItems');
+    const dateInput = document.getElementById('date');
+    const timeSlotSelect = document.getElementById('timeSlot');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultHint = document.getElementById('resultHint');
+    const dateWarn = document.getElementById('dateWarn');
+    const submitBtn = document.getElementById('submitBtn');
+    const H = window.PCHome;
+    let closedDates = [];
+    let inquirySending = false;
+
+    function syncDateClosedHint() {
+      if (!dateWarn) return;
+      const picked = dateInput ? dateInput.value : '';
+      if (picked && H.hasClosedDate(closedDates, picked)) {
+        dateWarn.textContent = H.CLOSED_MESSAGE;
+        dateWarn.style.display = 'block';
+      } else {
+        dateWarn.textContent = '';
+        dateWarn.style.display = 'none';
+      }
+    }
+    function setClosedDates(list) {
+      closedDates = H.normalizeDateList(list);
+      syncDateClosedHint();
+    }
+    function loadClosedDates() {
+      try {
+        if (typeof fetch !== 'function') return;
+        const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 5000) : null;
+        const opt = ctrl ? { signal: ctrl.signal } : undefined;
+        fetch(H.CLOSED_DATES_URL, opt)
+          .then(res => (res && res.ok) ? res.json() : [])
+          .then(list => { setClosedDates(Array.isArray(list) ? list : []); })
+          .catch(() => {})
+          .then(() => { if (timer) clearTimeout(timer); });
+      } catch (e) { /* 외부 요청이 막힌 환경 — 조용히 무시 */ }
+    }
+    function setSending(on) {
+      inquirySending = !!on;
+      if (!submitBtn) return;
+      submitBtn.disabled = !!on;
+      submitBtn.textContent = on ? '접수 중…' : '견적 · 예약 문의 남기기';
+    }
+    dateInput.addEventListener('change', syncDateClosedHint);
+    dateInput.addEventListener('input', syncDateClosedHint);
+    loadClosedDates();
+
+    (function setDateMin() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      dateInput.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    })();
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function formatDateKr(v) {
+      if (!v) return '날짜 미정';
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+      if (!m) return v;
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      return `${v} (${days[d.getDay()]})`;
+    }
+
+    function buildSummary(entry) {
+      const lines = [
+        '[퍼스널클린 견적 · 예약 문의]',
+        `· 서비스: ${entry.service}${entry.detail ? ' / ' + entry.detail : ''}`,
+        `· 시공 지역: ${entry.region}`,
+        `· 희망 날짜: ${formatDateKr(entry.date)}`,
+        `· 희망 시간대: ${entry.timeSlot || '협의'}`,
+        `· 연락처: ${entry.phone}`,
+        `· 주차: ${entry.parking || '미확인'}`,
+        `· 엘리베이터: ${entry.elevator || '미확인'}`,
+        `· 현장 사진: ${entry.photoCount ? entry.photoCount + '장 (문자로 별도 발송)' : '없음'}`,
+      ];
+      if (entry.memo) lines.push(`· 요청 내용: ${entry.memo}`);
+      return lines.join('\n');
+    }
+
+    function renderSaved() {
+      const saved = localStorage.getItem('pc_test_inquiries');
+      if (!saved) return;
+      try {
+        const list = JSON.parse(saved);
+        if (!list.length) return;
+        recentWrap.style.display = 'block';
+        recentItems.innerHTML = list.slice(0, 3).map(item =>
+          `<div class="recent-item">[${escapeHtml(item.service)}${item.detail ? ' · ' + escapeHtml(item.detail) : ''}] ${escapeHtml(item.region)} · ${escapeHtml(formatDateKr(item.date))}${item.timeSlot ? ' · ' + escapeHtml(item.timeSlot) : ''} (${escapeHtml(item.phone)})<br><small>주차: ${escapeHtml(item.parking || '-')} / 엘베: ${escapeHtml(item.elevator || '-')}${item.photoCount ? ' / 사진 ' + item.photoCount + '장' : ''}${item.memo ? ' / ' + escapeHtml(item.memo) : ''}</small></div>`
+        ).join('');
+      } catch (e) {}
+    }
+    renderSaved();
+
+    function copySummary() {
+      const text = resultText.textContent;
+      if (!text) return;
+      let ok = false;
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(resultText);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      copyStatus.classList.toggle('err', !ok);
+      copyStatus.textContent = ok
+        ? '복사되었습니다. 문자 앱을 열어 붙여넣고 010-2263-3973으로 보내 주세요.'
+        : '자동 복사가 안 되면 위 내용을 길게 눌러 직접 복사해 주세요.';
+    }
+    copyBtn.addEventListener('click', copySummary);
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (inquirySending) return;
+      const srv = serviceSelect.value;
+      let detail = '';
+      if (srv === '에어컨 분해세척') {
+        detail = document.getElementById('acType').value + ' ' + document.getElementById('acCount').value;
+      } else if (srv === '보일러 배관 청소') {
+        detail = document.getElementById('boilerType').value;
+      } else if (srv === '수도배관 청소') {
+        detail = document.getElementById('waterType').value;
+      } else {
+        const area = document.getElementById('etcArea').value.trim();
+        detail = document.getElementById('etcType').value + (area ? ' (' + area + ')' : '');
+      }
+      const entry = {
+        service: srv,
+        detail,
+        region: document.getElementById('region').value.trim(),
+        date: dateInput.value,
+        timeSlot: timeSlotSelect.value,
+        phone: document.getElementById('phone').value.trim(),
+        parking: document.getElementById('parking').value,
+        elevator: document.getElementById('elevator').value,
+        photoCount,
+        memo: document.getElementById('memo').value.trim(),
+      };
+
+      /* 1) 운영 보드에서 대표가 마감한 날짜 — 선택 즉시·제출 시 모두 차단 */
+      if (entry.date && H.hasClosedDate(closedDates, entry.date)) {
+        syncDateClosedHint();
+        resultText.textContent = buildSummary(entry);
+        if (resultTitle) resultTitle.textContent = '예약이 마감된 날짜입니다';
+        if (resultHint) resultHint.textContent = H.CLOSED_MESSAGE;
+        copyStatus.textContent = '';
+        copyStatus.classList.remove('err');
+        resultBox.classList.add('show');
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      /* 2) 최근 문의 내역 (이 브라우저에 저장) */
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem('pc_test_inquiries') || '[]'); } catch (e) {}
+      list.unshift(entry);
+      try { localStorage.setItem('pc_test_inquiries', JSON.stringify(list.slice(0, 5))); } catch (e) {}
+      resultText.textContent = buildSummary(entry);
+      copyStatus.textContent = '';
+      copyStatus.classList.remove('err');
+
+      /* 3) 웹 배포 환경이면 운영 보드 API 로 접수 — 실패(샌드박스·오프라인)하면 문자 복사 안내로 */
+      let outcome = { mode: 'fallback', title: '문의 내용이 정리되었습니다', hint: H.FALLBACK_HINT };
+      setSending(true);
+      try {
+        if (typeof fetch === 'function') {
+          const res = await fetch(H.INQUIRY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(H.buildInquiryPayload(entry)),
+          });
+          let data = null;
+          try { data = await res.json(); } catch (err) { data = null; }
+          outcome = H.interpretResponse(!!(res && res.ok), res ? res.status : 0, data);
+        }
+      } catch (err) {
+        outcome = { mode: 'fallback', title: '문의 내용이 정리되었습니다', hint: H.FALLBACK_HINT };
+      }
+      setSending(false);
+
+      if (resultTitle) resultTitle.textContent = outcome.title;
+      if (resultHint) resultHint.textContent = outcome.hint;
+      if (outcome.mode === 'fallback') {
+        copyStatus.textContent = '자동 접수가 안 되는 환경이라 문자 복사로 안내합니다.';
+        copyStatus.classList.remove('err');
+      } else if (outcome.mode === 'rejected') {
+        copyStatus.textContent = '아래 내용을 복사해 문자(010-2263-3973)로 보내 주셔도 됩니다.';
+        copyStatus.classList.remove('err');
+      } else {
+        copyStatus.textContent = '';
+        copyStatus.classList.remove('err');
+      }
+      resultBox.classList.add('show');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (outcome.mode === 'sent' || outcome.mode === 'fallback') {
+        form.reset();
+        photoPreview.innerHTML = '';
+        photoCount = 0;
+        syncSubFields();
+        syncDateClosedHint();
+      }
+      renderSaved();
+    });
+  </script>
+</body>
+</html>
