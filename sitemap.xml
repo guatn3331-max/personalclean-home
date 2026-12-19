@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://personalclean-home.vercel.app/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://personalclean-home.vercel.app/images/og-image.jpg</image:loc>
+      <image:title>퍼스널클린 - 에어컨 분해세척·보일러 배관청소·준공/학교 청소 전문</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://personalclean-home.vercel.app/images/guri_ac.jpg</image:loc>
+      <image:title>삼성 무풍 에어컨 완전분해 세척 (4개 파트 분해)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://personalclean-home.vercel.app/images/boiler_indiv1.jpg</image:loc>
+      <image:title>보일러 배관 고압 세척 · 개별·중앙·지역난방</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://personalclean-home.vercel.app/images/water_fountain.jpg</image:loc>
+      <image:title>학교 식수대·급식실 수도배관 세척</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://personalclean-home.vercel.app/images/cheonan_1.jpg</image:loc>
+      <image:title>천안 사무실 천장형 에어컨 75대 매립덕트 세척</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://personalclean-home.vercel.app/images/junkong_floor.jpg</image:loc>
+      <image:title>신축·상가 준공 대청소</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://personalclean-home.vercel.app/images/munsan.jpg</image:loc>
+      <image:title>경기도 고등학교 교실·복도 대청소</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://personalclean-home.vercel.app/images/kennel.jpg</image:loc>
+      <image:title>공공기관 탐지견훈련센터 견사 고압 세척</image:title>
+    </image:image>
+  </url>
+</urlset>

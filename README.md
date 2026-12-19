@@ -6,9 +6,16 @@
 ## 폴더 구성
 
 ```
-index.html     홈페이지 전체 (디자인·글·견적 신청 폼·스크립트 모두 포함)
-images/        현장 사진·시공 사례 이미지 42개 + 로고(logo.png)·파비콘(favicon.png)
+index.html     홈페이지 전체 (디자인·글·견적 신청 폼·스크립트·SEO 메타·JSON-LD 모두 포함)
+images/        현장 사진·시공 사례 이미지 + 로고(logo.png)·파비콘(favicon.png)·공유 이미지(og-image.jpg 1200×630)
+robots.txt     검색 로봇 수집 허용 (*, Yeti, Googlebot, bingbot) + Sitemap 주소
+sitemap.xml    홈페이지 URL + 주요 시공 사진 image sitemap
 ```
+
+## 검색엔진(네이버) SEO
+- `<head>`에 title·description·keywords·canonical·OpenGraph·Twitter 카드·JSON-LD(LocalBusiness·WebSite·FAQPage)가 들어 있습니다.
+- 네이버 서치어드바이저(`https://searchadvisor.naver.com`) 등록 시 소유확인 메타 태그(`naver-site-verification`)는 네이버 계정에서 사이트 추가 후 발급받아 `<head>`에 넣습니다.
+- 한 페이지 사이트(앵커 `#services`, `#cases`, `#faq`, `#quote`)라 앵커는 sitemap에 넣지 않고(검색엔진이 별도 URL로 보지 않음) 대표 이미지만 image sitemap으로 넣습니다.
 
 ## 운영 보드 연동 (이미 연결되어 있음)
 
