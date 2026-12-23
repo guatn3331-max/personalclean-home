@@ -1071,21 +1071,135 @@
       border: 1px solid var(--border);
       display: block;
     }
+    /* ── 서비스 바로가기 메뉴 (헤더 2단) ── */
+    .brand { text-decoration: none; }
+    .svc-nav { border-top: 1px solid var(--border); }
+    .svc-nav-inner {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .svc-nav-inner::-webkit-scrollbar { display: none; }
+    .svc-nav a {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .svc-nav a:hover { color: var(--ink); border-color: var(--ink); }
+    @media (max-width: 560px) {
+      .nav { height: 56px; }
+      .brand { font-size: 15px; }
+      .nav-links { gap: 12px; font-size: 12px; }
+    }
+    section[id] { scroll-margin-top: 112px; }
+
+    /* ── 주요 시공 실적 · 거래 유형 배지 ── */
+    #track-record { border-bottom: 1px solid var(--border); }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    @media (max-width: 760px) { .badge-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 430px) { .badge-grid { grid-template-columns: 1fr; } }
+    .badge-card {
+      padding: 18px 18px 16px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .badge-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .badge-card strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+    .badge-desc {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* ── 서비스 카드 상세 링크 ── */
+    .srv-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .srv-more:hover { text-decoration: underline; }
+
+    /* ── 푸터 서비스 링크 ── */
+    .footer-svc {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .footer-svc a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-svc a:hover { border-color: var(--ink); }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">
+      <a class="brand" href="/" aria-label="퍼스널클린 홈">
         <img class="brand-mark" src="images/logo.png" alt="퍼스널클린 로고" width="34" height="34" />
         <span>퍼스널클린</span>
-      </div>
+      </a>
       <nav class="nav-links">
         <a href="#services">서비스</a>
         <a href="#cases">시공사례</a>
         <a href="#faq">FAQ</a>
         <a href="#quote">견적문의</a>
       </nav>
+    </div>
+    <div class="svc-nav" aria-label="서비스 바로가기">
+      <div class="container svc-nav-inner">
+        <a href="/aircon">에어컨 분해세척</a>
+        <a href="/boiler">보일러 배관청소</a>
+        <a href="/pipe">수도배관 청소</a>
+        <a href="/school">학교·준공·기타청소</a>
+      </div>
     </div>
   </header>
 
@@ -1121,6 +1235,26 @@
     </div>
   </div>
 
+  <section id="track-record" aria-labelledby="trackRecordTitle">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">OUR TRACK RECORD</div>
+          <h2 class="sec-title" id="trackRecordTitle">주요 시공 실적 · 거래 유형</h2>
+        </div>
+        <span class="sec-desc">하청 없이 대표가 직접 완료한 현장 유형입니다</span>
+      </div>
+      <div class="badge-grid">
+        <div class="badge-card"><span class="badge-tag">PUBLIC · 01</span><strong>공공기관 탐지견훈련센터</strong><span class="badge-desc">견사 내부·배수로 고압 세척 및 살균 마감</span></div>
+        <div class="badge-card"><span class="badge-tag">SCHOOL · 02</span><strong>경기도 고등학교</strong><span class="badge-desc">교실·복도 바닥 기계 세척, 창틀·유리창 클리닝</span></div>
+        <div class="badge-card"><span class="badge-tag">AIRCON · 03</span><strong>천안 사무실 75대</strong><span class="badge-desc">천장형 에어컨 75대 완전분해 + 매립덕트 세척</span></div>
+        <div class="badge-card"><span class="badge-tag">PIPE · 04</span><strong>학교 식수대·급식실</strong><span class="badge-desc">수도배관 녹물·스케일 세척 및 통수 확인</span></div>
+        <div class="badge-card"><span class="badge-tag">CONSTRUCTION · 05</span><strong>신축·상가 준공 현장</strong><span class="badge-desc">바닥·유리·문짝·문틀 준공 대청소</span></div>
+        <div class="badge-card"><span class="badge-tag">HOME &amp; STORE · 06</span><strong>가정·매장 직영 시공</strong><span class="badge-desc">하청 없는 대표 직접 방문 시공</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="services">
     <div class="container">
       <div class="sec-head">
@@ -1135,21 +1269,25 @@
           <div class="srv-num">SERVICE 01</div>
           <h3>에어컨 완전분해 세척</h3>
           <p>벽걸이 · 스탠드 · 시스템(4way/1way) 무풍에어컨까지 열교환기·송풍팬 고압 살균 세척 (단독·다량 세척 가능)</p>
+          <a class="srv-more" href="/aircon">에어컨 세척 자세히 보기 →</a>
         </div>
         <div class="srv-item">
           <div class="srv-num">SERVICE 02</div>
           <h3>보일러 배관 청소</h3>
           <p>편난방·공기층(에어)·슬러지 제거. 개별난방 및 중앙·지역난방 분배기 라인별 고압 세척</p>
+          <a class="srv-more" href="/boiler">보일러 배관 청소 자세히 보기 →</a>
         </div>
         <div class="srv-item">
           <div class="srv-num">SERVICE 03</div>
           <h3>수도배관 청소</h3>
           <p>싱크대·세면대·샤워기 냉수/온수 배관 내부 녹물·스케일·바이오필름 전용 장비 세척</p>
+          <a class="srv-more" href="/pipe">수도배관 청소 자세히 보기 →</a>
         </div>
         <div class="srv-item">
           <div class="srv-num">SERVICE 04</div>
           <h3>학교 · 관공서 · 준공 · 기타청소</h3>
           <p>학교·기관 대청소부터 신축·리모델링 준공청소, 매장 영업 종료 후 야간 기타청소까지 맞춤 진행</p>
+          <a class="srv-more" href="/school">학교·준공·기타청소 자세히 보기 →</a>
         </div>
       </div>
     </div>
@@ -1517,6 +1655,12 @@
     <div class="container">
       <strong>퍼스널클린</strong> · 대표 직접 시공<br>
       문의전화 010-2263-3973 · 서울 / 경기 전지역 출장
+      <div class="footer-svc" aria-label="서비스 페이지">
+        <a href="/aircon">에어컨 분해세척</a>
+        <a href="/boiler">보일러 배관청소</a>
+        <a href="/pipe">수도배관 청소</a>
+        <a href="/school">학교·준공·기타청소</a>
+      </div>
       <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
         <a href="https://blog.naver.com/personalcare_" target="_blank" rel="noopener" style="padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-size:12px; font-weight:700; text-decoration:none;">네이버 블로그</a>
         <a href="https://www.daangn.com/kr/local-profile/p3dqvhyy11ss/" target="_blank" rel="noopener" style="padding:7px 14px; border-radius:999px; background:#ff6f0f; color:#ffffff; font-size:12px; font-weight:700; text-decoration:none;">당근 비즈프로필</a>

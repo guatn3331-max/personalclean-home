@@ -6,16 +6,24 @@
 ## 폴더 구성
 
 ```
-index.html     홈페이지 전체 (디자인·글·견적 신청 폼·스크립트·SEO 메타·JSON-LD 모두 포함)
+index.html     메인 홈페이지 (디자인·글·견적 신청 폼·스크립트·SEO 메타·JSON-LD 모두 포함)
+aircon.html    서비스 전용 페이지 — /aircon  에어컨 완전분해 세척
+boiler.html    서비스 전용 페이지 — /boiler  보일러 배관 청소
+pipe.html      서비스 전용 페이지 — /pipe    수도배관 청소
+school.html    서비스 전용 페이지 — /school  학교·관공서·준공·기타청소
+service.css    서비스 페이지 공통 스타일 (메인 디자인 토큰 재사용)
+service.js     서비스 페이지 FAQ 아코디언 스크립트
+vercel.json    cleanUrls: true (aircon.html → /aircon 확장자 없는 주소)
 images/        현장 사진·시공 사례 이미지 + 로고(logo.png)·파비콘(favicon.png)·공유 이미지(og-image.jpg 1200×630)
 robots.txt     검색 로봇 수집 허용 (*, Yeti, Googlebot, bingbot) + Sitemap 주소
-sitemap.xml    홈페이지 URL + 주요 시공 사진 image sitemap
+sitemap.xml    메인 + 서비스 4개 URL + 주요 시공 사진 image sitemap
 ```
 
 ## 검색엔진(네이버) SEO
 - `<head>`에 title·description·keywords·canonical·OpenGraph·Twitter 카드·JSON-LD(LocalBusiness·WebSite·FAQPage)가 들어 있습니다.
 - 네이버 서치어드바이저(`https://searchadvisor.naver.com`) 등록 시 소유확인 메타 태그(`naver-site-verification`)는 네이버 계정에서 사이트 추가 후 발급받아 `<head>`에 넣습니다.
-- 한 페이지 사이트(앵커 `#services`, `#cases`, `#faq`, `#quote`)라 앵커는 sitemap에 넣지 않고(검색엔진이 별도 URL로 보지 않음) 대표 이미지만 image sitemap으로 넣습니다.
+- 메인의 앵커(`#services`, `#cases`, `#faq`, `#quote`)는 sitemap에 넣지 않고, 메인(`/`)과 서비스 전용 페이지 4개(`/aircon`, `/boiler`, `/pipe`, `/school`)를 sitemap에 넣습니다. 서비스 페이지는 각각 고유 title·description·canonical·OG·JSON-LD(Service·FAQPage·BreadcrumbList)를 가집니다.
+- 서비스 페이지의 견적 버튼은 메인 견적 폼(`/#quote`)으로, 시공 사례 카드는 메인 시공사례(`/#cases`)로 연결됩니다.
 
 ## 운영 보드 연동 (이미 연결되어 있음)
 
