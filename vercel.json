@@ -1,3 +1,17 @@
 {
-  "cleanUrls": true
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/aircon.html", "destination": "/aircon", "permanent": true },
+    { "source": "/boiler.html", "destination": "/boiler", "permanent": true },
+    { "source": "/pipe.html", "destination": "/pipe", "permanent": true },
+    { "source": "/school.html", "destination": "/school", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/aircon", "destination": "/aircon.html" },
+    { "source": "/boiler", "destination": "/boiler.html" },
+    { "source": "/pipe", "destination": "/pipe.html" },
+    { "source": "/school", "destination": "/school.html" }
+  ]
 }

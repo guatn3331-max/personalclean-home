@@ -13,8 +13,9 @@ pipe.html      서비스 전용 페이지 — /pipe    수도배관 청소
 school.html    서비스 전용 페이지 — /school  학교·관공서·준공·기타청소
 service.css    서비스 페이지 공통 스타일 (메인 디자인 토큰 재사용)
 service.js     서비스 페이지 FAQ 아코디언 스크립트
-vercel.json    cleanUrls: true (aircon.html → /aircon 확장자 없는 주소)
-images/        현장 사진·시공 사례 이미지 + 로고(logo.png)·파비콘(favicon.png)·공유 이미지(og-image.jpg 1200×630)
+vercel.json    /aircon·/boiler·/pipe·/school → 각 .html 로 리라이트(cleanUrls=false). 구글 서치콘솔 확인 파일(google463f269abd8ec1ba.html)이 308 리다이렉트 없이 200으로 바로 응답되도록 cleanUrls 대신 명시적 rewrite 사용
+images/        현장 사진·시공 사례 이미지 + 로고(logo.png)·파비콘(favicon.png)·공유 이미지(og-image.jpg 1200×630, 새 3D 로고)·푸터 브랜드 카드(brand-card.jpg 900×900)
+google463f269abd8ec1ba.html  구글 서치콘솔 소유권 확인 파일 (원문 그대로)
 robots.txt     검색 로봇 수집 허용 (*, Yeti, Googlebot, bingbot) + Sitemap 주소
 sitemap.xml    메인 + 서비스 4개 URL + 주요 시공 사진 image sitemap
 ```
